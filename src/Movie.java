@@ -42,4 +42,10 @@ public class Movie
     public String getTitle() {
         return title;
     }
+
+    @Override
+    public String toString()
+    {
+        return "TITLE: " + title + "\nCAST: " + cast + "\nDIRECTOR: " + director + "\nOVERVIEW: " + overview + "\nRUNTIME: " + runtime + "\nUSER RATING: " + rating;
+    }
 }

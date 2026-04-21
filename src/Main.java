@@ -23,25 +23,34 @@ public class Main
         {
             line = sc.nextLine();
             String[] info = line.split(",");
-            System.out.println(Arrays.toString(info));
             title = info[0];
-            System.out.println(title);
             cast = info[1];
-            System.out.println(cast);
             director = info[2];
-            System.out.println(director);
             overview = info[3];
-            System.out.println(overview);
             runtime = Integer.parseInt(info[4]);
-            System.out.println(runtime);
             rating = Double.parseDouble(info[5]);
-            System.out.println(rating);
             movies.add(new Movie(title, cast, director, overview, runtime, rating));
         }
+
         System.out.println("Number of movies: " + movies.size());
         System.out.println();
         System.out.println(movies.get(2));
         System.out.println();
         System.out.println(movies.get(4998));
+        System.out.println();
+
+        double avRun = 0;
+        int totalRun = 0;
+        double avRat = 0;
+        double totalRat = 0;
+        for (int i = 0; i < movies.size(); i++)
+        {
+            totalRun += movies.get(i).getRuntime();
+            totalRat += movies.get(i).getRating();
+        }
+        avRun = totalRun / 4999;
+        avRat = totalRat / 4999;
+        System.out.println("Average runtime: " + avRun);
+        System.out.println("Average rating: " + avRat);
     }
 }
